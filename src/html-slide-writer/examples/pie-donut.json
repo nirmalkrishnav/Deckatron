@@ -1,0 +1,11 @@
+{
+  "schemaVersion":"1.0","requestId":"sample-pie","slideId":"pie-donut",
+  "storyline":{"title":"Channel mix","purpose":"Show composition","keyMessage":"Direct sales lead the mix."},
+  "canvas":{"width":1280,"height":720},"theme":"light",
+  "layoutPlan":{"allowedLayouts":["two-column"],"preferredLayout":"two-column"},"content":[],
+  "datasets":[{"id":"mix","fields":[{"id":"channel","label":"Channel","type":"string","unit":null},{"id":"amount","label":"Revenue","type":"number","unit":"USD million"}],"rows":[{"id":"direct","values":{"channel":"Direct","amount":30}},{"id":"partner","values":{"channel":"Partner","amount":12}}],"sources":[]}],
+  "visualizations":[
+    {"id":"mix-pie","type":"pie","title":"Revenue share","description":"Revenue by channel in USD million.","datasetId":"mix","bindings":{"category":"channel","value":"amount"},"sourceIds":[]},
+    {"id":"mix-donut","type":"donut","title":"Revenue composition","description":"Revenue by channel in USD million.","datasetId":"mix","bindings":{"category":"channel","value":"amount"},"sourceIds":[]}
+  ],"assets":[]
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion":"1.0","requestId":"sample-scatter","slideId":"scatter",
+  "storyline":{"title":"Delivery performance","purpose":"Compare independent observations","keyMessage":"Coincident points retain their identities."},
+  "canvas":{"width":1280,"height":720},"theme":"light",
+  "layoutPlan":{"allowedLayouts":["title-body"],"preferredLayout":"title-body"},"content":[],
+  "datasets":[{"id":"observations","fields":[{"id":"time","label":"Lead time","type":"number","unit":"days"},{"id":"cost","label":"Cost","type":"number","unit":"USD"}],"rows":[{"id":"team-a","values":{"time":4,"cost":80}},{"id":"team-b","values":{"time":4,"cost":80}},{"id":"team-c","values":{"time":7,"cost":90}}],"sources":[]}],
+  "visualizations":[{"id":"delivery","type":"scatter","title":"Cost versus time","description":"Individual observations; no aggregation.","datasetId":"observations","bindings":{"x":"time","y":"cost"},"sourceIds":[]}],"assets":[]
+}

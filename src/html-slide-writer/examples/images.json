@@ -1,0 +1,11 @@
+{
+  "schemaVersion":"1.0","requestId":"sample-images","slideId":"images",
+  "storyline":{"title":"Embedded imagery","purpose":"Inspect local raster assets","keyMessage":"No external image server is required."},
+  "canvas":{"width":1280,"height":720},"theme":"light",
+  "layoutPlan":{"allowedLayouts":["two-column"],"preferredLayout":"two-column"},
+  "content":[{"id":"image-png","kind":"image","title":"PNG sample","assetId":"png","fit":"contain","details":null,"sourceIds":[]},{"id":"image-jpeg","kind":"image","title":"JPEG sample","assetId":"jpeg","fit":"contain","details":null,"sourceIds":[]}],"datasets":[],"visualizations":[],
+  "assets":[
+    {"id":"png","mimeType":"image/png","base64":"iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEUlEQVR4nGMwTluFFTEMLQkAb9lQwYuLCggAAAAASUVORK5CYII=","width":8,"height":8,"alt":"Synthetic blue square, PNG.","caption":"Generated synthetic asset.","sources":[]},
+    {"id":"jpeg","mimeType":"image/jpeg","base64":"/9j/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAIAAgDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFAEBAAAAAAAAAAAAAAAAAAAABv/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AJMAxHH/2Q==","width":8,"height":8,"alt":"Synthetic blue square, JPEG.","caption":null,"sources":[]}
+  ]
+}

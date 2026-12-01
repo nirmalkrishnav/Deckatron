@@ -1,0 +1,12 @@
+{
+  "schemaVersion":"1.0","requestId":"sample-bar-line","slideId":"bar-line",
+  "storyline":{"title":"Revenue and capacity","purpose":"Compare periods","keyMessage":"Both measures increased."},
+  "canvas":{"width":1280,"height":720},"theme":"light",
+  "layoutPlan":{"allowedLayouts":["two-column","title-body"],"preferredLayout":"two-column"},
+  "content":[],
+  "datasets":[{"id":"metrics","fields":[{"id":"period","label":"Period","type":"string","unit":null},{"id":"revenue","label":"Revenue","type":"number","unit":"USD million"},{"id":"capacity","label":"Capacity","type":"number","unit":"units"}],"rows":[{"id":"p1","values":{"period":"Q1","revenue":35,"capacity":8}},{"id":"p2","values":{"period":"Q2","revenue":42,"capacity":12}},{"id":"p3","values":{"period":"Q3","revenue":50,"capacity":15}}],"sources":[{"id":"report","label":"Synthetic operating report"}]}],
+  "visualizations":[
+    {"id":"revenue-chart","type":"bar","title":"Revenue","description":"Quarterly revenue in USD million.","datasetId":"metrics","bindings":{"category":"period","values":["revenue"]},"sourceIds":["report"]},
+    {"id":"capacity-chart","type":"line","title":"Capacity","description":"Quarterly capacity in units.","datasetId":"metrics","bindings":{"category":"period","values":["capacity"]},"sourceIds":["report"]}
+  ],"assets":[]
+}

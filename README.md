@@ -1,6 +1,6 @@
 ---
 title: Deckatron
-description: Decision-1 and LLM routing gateway with a TypeScript A2A deck-builder placeholder
+description: Decision-1 and LLM routing gateway with a builder placeholder and HTML slide writer
 ---
 
 ## What this project does
@@ -20,14 +20,21 @@ creation placeholder, not a generator. There is still no PowerPoint generator
 or editor implementation, terminal UI, Docker, or Nginx component here.
 Real generation and editing remain downstream-service responsibilities.
 
+The independent [HTML slide writer](src/html-slide-writer) adds a new A2A
+endpoint for one interactive HTML slide, not PowerPoint generation. It accepts
+a structured planner plan, uses Azure OpenAI for constrained component
+selection, and returns contained HTML/CSS/JavaScript plus metadata.
+
 ### Repository layout
 
 * [src/deck-router](src/deck-router): Python router package, source and tests.
 * [src/mock/downstream_mock](src/mock/downstream_mock): independently packaged Python echo mock.
 * [src/deck-builder](src/deck-builder): TypeScript creation placeholder.
+* [src/html-slide-writer](src/html-slide-writer): TypeScript interactive HTML slide writer.
 * Root [pyproject.toml](pyproject.toml) and [uv.lock](uv.lock): shared Python
-  workspace configuration and locked dependencies. The TypeScript package uses npm.
-* One common root `.env`: router/model configuration and `DECK_BUILDER_PORT`.
+  workspace configuration and locked dependencies. The TypeScript packages use npm.
+* One common root `.env`: router/model configuration, `DECK_BUILDER_PORT` and
+  `HTML_SLIDE_WRITER_PORT`.
   Run the commands below from the workspace root.
 
 ## Setup
@@ -96,6 +103,7 @@ Decision models use `AZURE_DECISION_ENDPOINT`; GPT-style LLMs use
 | `AZURE_OPENAI_DEPLOYMENT`      | Empty                   | Default GPT-style deployment              |
 | `AZURE_OPENAI_API_VERSION`     | `2024-10-21`            | Azure API version                         |
 | `AZURE_OPENAI_TIMEOUT`         | `60`                    | LLM request timeout in seconds            |
+| `HTML_SLIDE_WRITER_PORT`       | `8003`                  | Independent HTML writer loopback port     |
 
 Empty placeholders allow health checks and discovery before configuration.
 Routing attempts report explicit errors until services and the selected model are set up.
@@ -288,6 +296,44 @@ or fetched.
 No presentation, file, artifact, or task is generated. Streaming and task
 workflows are unsupported. This unauthenticated, loopback-only service is a
 local development placeholder, not a production deployment.
+
+## Run the HTML slide writer
+
+Requires Node.js 22.9+ and npm. In PowerShell from the repository root:
+
+```powershell
+npm.cmd --prefix src\html-slide-writer ci
+npm.cmd --prefix src\html-slide-writer run build
+npm.cmd --prefix src\html-slide-writer start
+```
+
+It binds to `127.0.0.1:8003`, loads the common root `.env`, and reuses the five
+`AZURE_OPENAI_*` settings above. `HTML_SLIDE_WRITER_PORT` selects another port.
+Discovery does not require Azure credentials:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8003/ping
+Invoke-RestMethod http://127.0.0.1:8003/.well-known/agent-card.json
+```
+
+To generate, send A2A 1.0 `SendMessage` with `A2A-Version: 1.0`, `ROLE_USER`,
+and exactly one native `data` part containing a v1 plan. Generation calls the
+configured Azure deployment and may incur cost. See the [writer guide](src/html-slide-writer/README.md#discover-and-send-through-a2a)
+for the complete PowerShell send/save command, [canonical plans](src/html-slide-writer/examples),
+strict schemas, resource/fit limits, safe errors and offline interaction behavior.
+The successful payload at `result.message.parts[0].data` contains
+`document.html` and generation metadata. No file is saved by the service.
+
+The writer is independently callable; this does not change router dispatch,
+translate router text into a plan or replace the builder placeholder.
+Task/streaming workflows are unsupported. It is unauthenticated and loopback-only,
+not a production deployment. Default tests make no paid model calls:
+
+```powershell
+npm.cmd --prefix src\html-slide-writer run typecheck
+npm.cmd --prefix src\html-slide-writer test
+npm.cmd --prefix src\html-slide-writer run test:browser
+```
 
 ## API
 

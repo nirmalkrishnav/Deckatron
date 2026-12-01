@@ -1,0 +1,14 @@
+{
+  "schemaVersion":"1.0","requestId":"sample-native","slideId":"native",
+  "storyline":{"title":"Quarterly progress","purpose":"Summarize synthetic results","keyMessage":"Revenue increased with stable operations."},
+  "canvas":{"width":1280,"height":720},"theme":"light",
+  "layoutPlan":{"allowedLayouts":["two-column"],"preferredLayout":"two-column"},
+  "content":[
+    {"id":"summary","kind":"text","title":"Summary","text":"Revenue increased while delivery remained stable.","details":"Synthetic presentation example.","sourceIds":["sales-source"]},
+    {"id":"priorities","kind":"bullets","title":"Priorities","items":["Protect delivery quality","Invest in repeatable growth"],"details":null,"sourceIds":[]},
+    {"id":"revenue","kind":"kpi","title":"Revenue","value":42,"unit":"USD million","definition":"Reported quarterly revenue.","details":null,"sourceIds":["sales-source"]},
+    {"id":"results","kind":"table","title":"Results","datasetId":"sales","columns":["quarter","revenue"],"details":null,"sourceIds":["sales-source"]}
+  ],
+  "datasets":[{"id":"sales","fields":[{"id":"quarter","label":"Quarter","type":"string","unit":null},{"id":"revenue","label":"Revenue","type":"number","unit":"USD million"}],"rows":[{"id":"q1","values":{"quarter":"Q1","revenue":35}},{"id":"q2","values":{"quarter":"Q2","revenue":42}}],"sources":[{"id":"sales-source","label":"Synthetic quarterly report"}]}],
+  "visualizations":[],"assets":[]
+}

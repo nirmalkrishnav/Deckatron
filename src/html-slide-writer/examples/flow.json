@@ -1,0 +1,7 @@
+{
+  "schemaVersion":"1.0","requestId":"sample-flow","slideId":"flow",
+  "storyline":{"title":"Delivery process","purpose":"Explain the workflow","keyMessage":"Every release is validated."},
+  "canvas":{"width":1280,"height":720},"theme":"light",
+  "layoutPlan":{"allowedLayouts":["title-body","metrics-visual"],"preferredLayout":"title-body"},"content":[],"datasets":[],
+  "visualizations":[{"id":"process","type":"flow","title":"From plan to release","description":"A three-stage delivery process.","sourceIds":[],"nodes":[{"id":"plan","label":"Plan","details":"Agree the intended outcome."},{"id":"build","label":"Build","details":"Implement the plan."},{"id":"verify","label":"Verify","details":"Validate before release."}],"edges":[{"id":"plan-build","from":"plan","to":"build","label":"Implement","details":null},{"id":"build-verify","from":"build","to":"verify","label":"Check","details":null}]}],"assets":[]
+}
